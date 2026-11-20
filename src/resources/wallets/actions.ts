@@ -1444,6 +1444,40 @@ export interface TmmfDepositActionResponse {
   created_at: string;
 
   /**
+   * When the provider expects the order to settle, as an ISO 8601 date-time (e.g.
+   * `2026-11-05T21:00:00Z`), or null until it reports one.
+   */
+  expected_settlement_date: string | null;
+
+  /**
+   * The provider's fees for a tMMF order, in the currency it settles in: the deposit
+   * asset for a deposit, the withdraw asset for a withdrawal.
+   */
+  fee: TmmfOrderFee | null;
+
+  /**
+   * NAV per share in USD the provider reports for the order, as a decimal string
+   * (e.g. `1.0005`), or null until it reports one.
+   */
+  nav_usd: string | null;
+
+  /**
+   * How a tMMF order fills: `secondary` from the provider pool in minutes, or
+   * `primary` at the next NAV strike.
+   */
+  order_type: TmmfOrderType;
+
+  /**
+   * An amount of fund shares a tMMF order sends or receives.
+   */
+  received: WisdomTreeSettlementFundAmount | null;
+
+  /**
+   * An amount of the currency a tMMF deposit sends.
+   */
+  requested: WisdomTreeSettlementDepositAssetAmount;
+
+  /**
    * Status of a wallet action.
    */
   status: WalletActionStatus;
@@ -1519,9 +1553,89 @@ export interface TmmfDepositRequestBody {
 export type TmmfFund = string;
 
 /**
+ * A tMMF fund's latest NAV, yields, and expense ratios. Fields read from the
+ * provider are null when that call fails.
+ */
+export interface TmmfFundResponse {
+  /**
+   * Net expense ratio as a decimal, e.g. "0.0025" for 0.25%, or null without one or
+   * when the provider call fails.
+   */
+  expense_ratio: string | null;
+
+  /**
+   * Fund ticker, e.g. "WTGXX". Case-insensitive.
+   */
+  fund: TmmfFund;
+
+  /**
+   * Expense ratio before fee waivers as a decimal, or null without one or when the
+   * provider call fails.
+   */
+  gross_expense_ratio: string | null;
+
+  /**
+   * Smallest USD amount a purchase must pay. Sales have no minimum.
+   */
+  minimum_order_usd: string;
+
+  /**
+   * Publication date of the NAV, e.g. "2026-09-25", or null without one or when the
+   * provider call fails.
+   */
+  nav_date: string | null;
+
+  /**
+   * Latest published NAV per share in USD, or null when the provider call fails.
+   */
+  nav_usd: string | null;
+
+  /**
+   * The fund provider.
+   */
+  provider: TmmfProvider;
+
+  /**
+   * A yield the provider published for a fund, and its date.
+   */
+  seven_day_effective_yield: TmmfFundYield | null;
+
+  /**
+   * A yield the provider published for a fund, and its date.
+   */
+  seven_day_yield: TmmfFundYield | null;
+}
+
+/**
+ * A yield the provider published for a fund, and its date.
+ */
+export interface TmmfFundYield {
+  /**
+   * Date of the yield, e.g. "2026-10-29".
+   */
+  date: string;
+
+  /**
+   * The yield as a decimal, e.g. "0.0374" for 3.74%.
+   */
+  value: string;
+}
+
+/**
  * A tMMF purchase or redemption wallet action, discriminated on type.
  */
 export type TmmfOrderActionResponse = TmmfDepositActionResponse | TmmfWithdrawActionResponse;
+
+/**
+ * The provider's fees for a tMMF order, in the currency it settles in: the deposit
+ * asset for a deposit, the withdraw asset for a withdrawal.
+ */
+export interface TmmfOrderFee {
+  /**
+   * A non-negative decimal amount in the asset's standard unit, e.g. "0.50".
+   */
+  amount: string;
+}
 
 /**
  * How a tMMF order fills: `secondary` from the provider pool in minutes, or
@@ -1784,6 +1898,40 @@ export interface TmmfWithdrawActionResponse {
    * ISO 8601 timestamp of when the wallet action was created.
    */
   created_at: string;
+
+  /**
+   * When the provider expects the order to settle, as an ISO 8601 date-time (e.g.
+   * `2026-11-05T21:00:00Z`), or null until it reports one.
+   */
+  expected_settlement_date: string | null;
+
+  /**
+   * The provider's fees for a tMMF order, in the currency it settles in: the deposit
+   * asset for a deposit, the withdraw asset for a withdrawal.
+   */
+  fee: TmmfOrderFee | null;
+
+  /**
+   * NAV per share in USD the provider reports for the order, as a decimal string
+   * (e.g. `1.0005`), or null until it reports one.
+   */
+  nav_usd: string | null;
+
+  /**
+   * How a tMMF order fills: `secondary` from the provider pool in minutes, or
+   * `primary` at the next NAV strike.
+   */
+  order_type: TmmfOrderType;
+
+  /**
+   * An amount of the currency a tMMF withdrawal receives.
+   */
+  received: WisdomTreeSettlementWithdrawAssetAmount | null;
+
+  /**
+   * An amount of fund shares a tMMF order sends or receives.
+   */
+  requested: WisdomTreeSettlementFundAmount;
 
   /**
    * Status of a wallet action.
@@ -2137,22 +2285,6 @@ export interface WisdomTreeSettlementFundAmount {
 }
 
 /**
- * What a tMMF order receives: fund shares for a deposit, the withdraw asset for a
- * withdrawal.
- */
-export type WisdomTreeSettlementReceivedAmount =
-  | WisdomTreeSettlementFundAmount
-  | WisdomTreeSettlementWithdrawAssetAmount;
-
-/**
- * What a tMMF order sends: the deposit asset for a deposit, fund shares for a
- * withdrawal.
- */
-export type WisdomTreeSettlementRequestedAmount =
-  | WisdomTreeSettlementDepositAssetAmount
-  | WisdomTreeSettlementFundAmount;
-
-/**
  * A wallet action step representing the settlement of a tokenized money market
  * fund (tMMF) order by WisdomTree.
  */
@@ -2161,24 +2293,6 @@ export interface WisdomTreeSettlementWalletActionStep {
    * CAIP-2 identifier of the chain the order trades on.
    */
   caip2: string | null;
-
-  /**
-   * How a tMMF order fills: `secondary` from the provider pool in minutes, or
-   * `primary` at the next NAV strike.
-   */
-  order_type: TmmfOrderType | null;
-
-  /**
-   * What a tMMF order receives: fund shares for a deposit, the withdraw asset for a
-   * withdrawal.
-   */
-  received: WisdomTreeSettlementReceivedAmount | null;
-
-  /**
-   * What a tMMF order sends: the deposit asset for a deposit, fund shares for a
-   * withdrawal.
-   */
-  requested: WisdomTreeSettlementRequestedAmount | null;
 
   /**
    * The transaction that delivered the received asset. Null until Privy verifies the
@@ -2293,7 +2407,10 @@ export declare namespace Actions {
     type TmmfDepositActionResponse as TmmfDepositActionResponse,
     type TmmfDepositRequestBody as TmmfDepositRequestBody,
     type TmmfFund as TmmfFund,
+    type TmmfFundResponse as TmmfFundResponse,
+    type TmmfFundYield as TmmfFundYield,
     type TmmfOrderActionResponse as TmmfOrderActionResponse,
+    type TmmfOrderFee as TmmfOrderFee,
     type TmmfOrderType as TmmfOrderType,
     type TmmfPosition as TmmfPosition,
     type TmmfPositionResponse as TmmfPositionResponse,
@@ -2317,8 +2434,6 @@ export declare namespace Actions {
     type WalletActionType as WalletActionType,
     type WisdomTreeSettlementDepositAssetAmount as WisdomTreeSettlementDepositAssetAmount,
     type WisdomTreeSettlementFundAmount as WisdomTreeSettlementFundAmount,
-    type WisdomTreeSettlementReceivedAmount as WisdomTreeSettlementReceivedAmount,
-    type WisdomTreeSettlementRequestedAmount as WisdomTreeSettlementRequestedAmount,
     type WisdomTreeSettlementWalletActionStep as WisdomTreeSettlementWalletActionStep,
     type WisdomTreeSettlementWalletActionStepStatus as WisdomTreeSettlementWalletActionStepStatus,
     type WisdomTreeSettlementWithdrawAssetAmount as WisdomTreeSettlementWithdrawAssetAmount,

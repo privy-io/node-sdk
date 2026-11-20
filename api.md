@@ -1044,7 +1044,10 @@ Types:
 - <code><a href="./src/resources/wallets/actions.ts">TmmfDepositActionResponse</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfDepositRequestBody</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfFund</a></code>
+- <code><a href="./src/resources/wallets/actions.ts">TmmfFundResponse</a></code>
+- <code><a href="./src/resources/wallets/actions.ts">TmmfFundYield</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfOrderActionResponse</a></code>
+- <code><a href="./src/resources/wallets/actions.ts">TmmfOrderFee</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfOrderType</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfPosition</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfPositionResponse</a></code>
@@ -1068,8 +1071,6 @@ Types:
 - <code><a href="./src/resources/wallets/actions.ts">WalletActionType</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementDepositAssetAmount</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementFundAmount</a></code>
-- <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementReceivedAmount</a></code>
-- <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementRequestedAmount</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementWalletActionStep</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementWalletActionStepStatus</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">WisdomTreeSettlementWithdrawAssetAmount</a></code>

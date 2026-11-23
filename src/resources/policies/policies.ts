@@ -891,6 +891,7 @@ export type PolicyMethod =
   | 'personal_sign'
   | 'eth_sign7702Authorization'
   | 'wallet_sendCalls'
+  | 'secp256k1_sign'
   | 'signTransaction'
   | 'signAndSendTransaction'
   | 'signMessage'
@@ -905,7 +906,8 @@ export type PolicyMethod =
   | 'earn_withdraw'
   | 'earn_incentive_claim'
   | 'transfer'
-  | '*';
+  | '*'
+  | (string & {});
 
 /**
  * Unique ID of the policy to take actions on.
@@ -1256,13 +1258,12 @@ export interface TronCalldataCondition {
 }
 
 /**
- * TRON transaction fields for TransferContract and TriggerSmartContract
- * transaction types.
+ * Policy condition evaluated against decoded TRON transaction fields.
  */
 export interface TronTransactionCondition {
   /**
-   * Supported TRON transaction fields for TransferContract and TriggerSmartContract
-   * in format "TransactionType.field_name".
+   * Supported TRON transaction field paths for policy conditions, in
+   * "TransactionType.field_name" format.
    */
   field: TronTransactionConditionField;
 
@@ -1281,8 +1282,8 @@ export interface TronTransactionCondition {
 }
 
 /**
- * Supported TRON transaction fields for TransferContract and TriggerSmartContract
- * in format "TransactionType.field_name".
+ * Supported TRON transaction field paths for policy conditions, in
+ * "TransactionType.field_name" format.
  */
 export type TronTransactionConditionField =
   | 'TransferContract.to_address'
@@ -1290,7 +1291,14 @@ export type TronTransactionConditionField =
   | 'TriggerSmartContract.contract_address'
   | 'TriggerSmartContract.call_value'
   | 'TriggerSmartContract.token_id'
-  | 'TriggerSmartContract.call_token_value';
+  | 'TriggerSmartContract.call_token_value'
+  | 'DelegateResourceContract.receiver_address'
+  | 'DelegateResourceContract.balance'
+  | 'DelegateResourceContract.resource'
+  | 'UnDelegateResourceContract.receiver_address'
+  | 'UnDelegateResourceContract.balance'
+  | 'UnDelegateResourceContract.resource'
+  | (string & {});
 
 /**
  * The typed data structure containing EIP-712 types and the primary type for typed

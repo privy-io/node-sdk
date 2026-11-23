@@ -1286,6 +1286,12 @@ export interface CustodialWalletCreateInput {
   owner?: SharedAPI.OwnerInput | null;
 
   /**
+   * The key quorum ID to set as the owner of the resource. If you provide this, do
+   * not specify an owner.
+   */
+  owner_id?: SharedAPI.OwnerIDInput | null;
+
+  /**
    * An optional list of up to one policy ID to enforce on the wallet.
    */
   policy_ids?: PolicyInput;

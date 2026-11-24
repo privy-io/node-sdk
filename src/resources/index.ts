@@ -349,6 +349,7 @@ export {
   type ExternalFiatAccount,
   type ExternalFiatAccountAddress,
   type ExternalFiatAccountBusinessOwner,
+  type ExternalFiatAccountClabeData,
   type ExternalFiatAccountData,
   type ExternalFiatAccountGBData,
   type ExternalFiatAccountIbanData,

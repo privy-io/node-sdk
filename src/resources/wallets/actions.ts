@@ -1569,6 +1569,12 @@ export interface TmmfFundResponse {
   fund: TmmfFund;
 
   /**
+   * The fund's total assets under management in USD, as a decimal string. Null
+   * without a chain, or when the provider reports none.
+   */
+  fund_assets_usd: string | null;
+
+  /**
    * Expense ratio before fee waivers as a decimal, or null without one or when the
    * provider call fails.
    */
@@ -1604,6 +1610,26 @@ export interface TmmfFundResponse {
    * A yield the provider published for a fund, and its date.
    */
   seven_day_yield: TmmfFundYield | null;
+
+  /**
+   * The provider's trade terms for the fund on a chain, for each market.
+   */
+  trade_terms: TmmfFundTradeTerms | null;
+}
+
+/**
+ * The provider's trade terms for the fund on a chain, for each market.
+ */
+export interface TmmfFundTradeTerms {
+  /**
+   * The provider's trade terms for each side of a trade in one market.
+   */
+  primary: TmmfMarketTradeTerms;
+
+  /**
+   * The provider's trade terms for each side of a trade in one market.
+   */
+  secondary: TmmfMarketTradeTerms;
 }
 
 /**
@@ -1619,6 +1645,21 @@ export interface TmmfFundYield {
    * The yield as a decimal, e.g. "0.0374" for 3.74%.
    */
   value: string;
+}
+
+/**
+ * The provider's trade terms for each side of a trade in one market.
+ */
+export interface TmmfMarketTradeTerms {
+  /**
+   * The provider's fee and share price for one side of a trade, in USDC.
+   */
+  deposit: TmmfTradeTerms | null;
+
+  /**
+   * The provider's fee and share price for one side of a trade, in USDC.
+   */
+  withdraw: TmmfTradeTerms | null;
 }
 
 /**
@@ -1766,6 +1807,21 @@ export type TmmfRegistrationStatus =
   | 'rejected'
   | 'suspended'
   | (string & {});
+
+/**
+ * The provider's fee and share price for one side of a trade, in USDC.
+ */
+export interface TmmfTradeTerms {
+  /**
+   * The fee in basis points, e.g. "25" for 0.25%.
+   */
+  fee_bps: string;
+
+  /**
+   * The current price of a fund share in USDC, as a decimal string.
+   */
+  rate: string;
+}
 
 /**
  * A user's registration with one tMMF provider.
@@ -2408,7 +2464,9 @@ export declare namespace Actions {
     type TmmfDepositRequestBody as TmmfDepositRequestBody,
     type TmmfFund as TmmfFund,
     type TmmfFundResponse as TmmfFundResponse,
+    type TmmfFundTradeTerms as TmmfFundTradeTerms,
     type TmmfFundYield as TmmfFundYield,
+    type TmmfMarketTradeTerms as TmmfMarketTradeTerms,
     type TmmfOrderActionResponse as TmmfOrderActionResponse,
     type TmmfOrderFee as TmmfOrderFee,
     type TmmfOrderType as TmmfOrderType,
@@ -2418,6 +2476,7 @@ export declare namespace Actions {
     type TmmfProviderWalletStatus as TmmfProviderWalletStatus,
     type TmmfRegisterRequestBody as TmmfRegisterRequestBody,
     type TmmfRegistrationStatus as TmmfRegistrationStatus,
+    type TmmfTradeTerms as TmmfTradeTerms,
     type TmmfUserRegistration as TmmfUserRegistration,
     type TmmfUserResponse as TmmfUserResponse,
     type TmmfUserWalletResponse as TmmfUserWalletResponse,

@@ -1045,7 +1045,9 @@ Types:
 - <code><a href="./src/resources/wallets/actions.ts">TmmfDepositRequestBody</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfFund</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfFundResponse</a></code>
+- <code><a href="./src/resources/wallets/actions.ts">TmmfFundTradeTerms</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfFundYield</a></code>
+- <code><a href="./src/resources/wallets/actions.ts">TmmfMarketTradeTerms</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfOrderActionResponse</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfOrderFee</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfOrderType</a></code>
@@ -1055,6 +1057,7 @@ Types:
 - <code><a href="./src/resources/wallets/actions.ts">TmmfProviderWalletStatus</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfRegisterRequestBody</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfRegistrationStatus</a></code>
+- <code><a href="./src/resources/wallets/actions.ts">TmmfTradeTerms</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfUserRegistration</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfUserResponse</a></code>
 - <code><a href="./src/resources/wallets/actions.ts">TmmfUserWalletResponse</a></code>
@@ -1601,6 +1604,7 @@ Types:
 - <code><a href="./src/resources/fiat.ts">ExternalFiatAccount</a></code>
 - <code><a href="./src/resources/fiat.ts">ExternalFiatAccountAddress</a></code>
 - <code><a href="./src/resources/fiat.ts">ExternalFiatAccountBusinessOwner</a></code>
+- <code><a href="./src/resources/fiat.ts">ExternalFiatAccountClabeData</a></code>
 - <code><a href="./src/resources/fiat.ts">ExternalFiatAccountData</a></code>
 - <code><a href="./src/resources/fiat.ts">ExternalFiatAccountGBData</a></code>
 - <code><a href="./src/resources/fiat.ts">ExternalFiatAccountIbanData</a></code>

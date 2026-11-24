@@ -386,6 +386,18 @@ export interface ExternalFiatAccountBusinessOwner {
 }
 
 /**
+ * Mexican CLABE account data for SPEI payouts.
+ */
+export interface ExternalFiatAccountClabeData {
+  /**
+   * The 18-digit CLABE account number.
+   */
+  account_number: string;
+
+  type: 'clabe';
+}
+
+/**
  * Bank account details. The `type` field discriminates which shape applies.
  */
 export type ExternalFiatAccountData =
@@ -393,7 +405,8 @@ export type ExternalFiatAccountData =
   | ExternalFiatAccountGBData
   | ExternalFiatAccountPixData
   | ExternalFiatAccountIbanData
-  | ExternalFiatAccountSwiftData;
+  | ExternalFiatAccountSwiftData
+  | ExternalFiatAccountClabeData;
 
 /**
  * UK bank account data for an external fiat account. Pays out over Faster
@@ -2113,7 +2126,9 @@ export type PayoutPaymentRail =
   | 'fednow'
   | 'sepa'
   | 'faster_payments'
-  | 'pix';
+  | 'pix'
+  | 'spei'
+  | (string & {});
 
 /**
  * The source crypto asset, chain, and amount for a payout.
@@ -2294,6 +2309,7 @@ export declare namespace Fiat {
     type ExternalFiatAccount as ExternalFiatAccount,
     type ExternalFiatAccountAddress as ExternalFiatAccountAddress,
     type ExternalFiatAccountBusinessOwner as ExternalFiatAccountBusinessOwner,
+    type ExternalFiatAccountClabeData as ExternalFiatAccountClabeData,
     type ExternalFiatAccountData as ExternalFiatAccountData,
     type ExternalFiatAccountGBData as ExternalFiatAccountGBData,
     type ExternalFiatAccountIbanData as ExternalFiatAccountIbanData,

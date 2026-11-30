@@ -1272,15 +1272,14 @@ export interface CustodialWalletCreateInput {
   provider: CustodialWalletProvider;
 
   /**
-   * The resource ID of the beneficiary of the custodial wallet, given by the
-   * licensing provider.
-   */
-  provider_user_id: string;
-
-  /**
    * Additional signers for the wallet.
    */
   additional_signers?: AdditionalSignerInput;
+
+  /**
+   * Request body for assigning an entity to a wallet.
+   */
+  entity?: WalletEntityAssignmentRequestBody;
 
   /**
    * The owner of the resource, specified as a Privy user ID, a P-256 public key, or
@@ -1298,6 +1297,12 @@ export interface CustodialWalletCreateInput {
    * An optional list of up to one policy ID to enforce on the wallet.
    */
   policy_ids?: PolicyInput;
+
+  /**
+   * @deprecated The Bridge customer ID associated with the wallet. Use `entity`
+   * instead.
+   */
+  provider_user_id?: string;
 }
 
 /**

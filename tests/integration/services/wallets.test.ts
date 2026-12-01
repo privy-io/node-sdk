@@ -1,5 +1,5 @@
 import { secp256k1 } from '@noble/curves/secp256k1';
-import { PrivyClient } from '@privy-io/node';
+import { PermissionDeniedError, PrivyClient } from '@privy-io/node';
 import { base58, base64, hex } from '@scure/base';
 import { mnemonicToSeed } from 'bip39';
 import { derivePath } from 'ed25519-hd-key';
@@ -38,25 +38,23 @@ describe('PrivyWalletsService', () => {
   });
 
   describe('update', () => {
-    it('should be able to change the owner on a wallet', async () => {
+    it('should reject setting the owner on a wallet', async () => {
       const wallet = await privyClient.wallets().create({ chain_type: 'tron' });
 
       // Check the wallet is ownerless initially
       const wallet1 = await privyClient.wallets().get(wallet.id);
       expect(wallet1.owner_id).toBeNull();
 
-      // Update the owner field to a p256 key
-      const wallet2 = await privyClient.wallets().update(wallet.id, {
-        owner: { public_key: resources.p256KeyPair.publicKey },
-      });
-      expect(wallet2.owner_id).toBeDefined();
+      // Owner changes on existing wallets are blocked for every caller
+      await expect(
+        privyClient.wallets().update(wallet.id, {
+          owner: { public_key: resources.p256KeyPair.publicKey },
+        }),
+      ).rejects.toThrow(PermissionDeniedError);
 
-      // Update the wallet back to ownerless
-      const wallet3 = await privyClient.wallets().update(wallet.id, {
-        owner: null,
-        authorization_context: { authorization_private_keys: [resources.p256KeyPair.privateKey] },
-      });
-      expect(wallet3.owner_id).toBeNull();
+      // The wallet is still ownerless
+      const wallet2 = await privyClient.wallets().get(wallet.id);
+      expect(wallet2.owner_id).toBeNull();
     });
 
     it('should be able to update an ownerless wallet with an empty authorization context', async () => {
@@ -66,11 +64,11 @@ describe('PrivyWalletsService', () => {
       // An empty context emits no authorization signature header, so the app-authenticated
       // request must still succeed for an ownerless wallet.
       const updated = await privyClient.wallets().update(wallet.id, {
-        owner: { public_key: resources.p256KeyPair.publicKey },
+        display_name: 'Empty authorization context',
         authorization_context: {},
       });
-      expect(updated.owner_id).toBeDefined();
-      expect(updated.owner_id).not.toBeNull();
+      expect(updated.display_name).toBe('Empty authorization context');
+      expect(updated.owner_id).toBeNull();
     });
   });
   describe('export', () => {

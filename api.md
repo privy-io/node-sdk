@@ -136,10 +136,12 @@ Types:
 - <code><a href="./src/resources/intents.ts">ConditionSetItemIntentCreateRequestDetails</a></code>
 - <code><a href="./src/resources/intents.ts">ConditionSetItemIntentDeleteRequestBody</a></code>
 - <code><a href="./src/resources/intents.ts">ConditionSetItemIntentDeleteRequestDetails</a></code>
+- <code><a href="./src/resources/intents.ts">ConditionSetItemIntentPatchRequestDetails</a></code>
 - <code><a href="./src/resources/intents.ts">ConditionSetItemIntentRequestDetails</a></code>
 - <code><a href="./src/resources/intents.ts">ConditionSetItemIntentResponse</a></code>
 - <code><a href="./src/resources/intents.ts">ConditionSetItemIntentUpdateRequestDetails</a></code>
 - <code><a href="./src/resources/intents.ts">ConditionSetItemMutateIntentResponse</a></code>
+- <code><a href="./src/resources/intents.ts">ConditionSetItemUpdateIntentResponse</a></code>
 - <code><a href="./src/resources/intents.ts">IntentAuthorization</a></code>
 - <code><a href="./src/resources/intents.ts">IntentAuthorizationKeyMember</a></code>
 - <code><a href="./src/resources/intents.ts">IntentAuthorizationKeyQuorum</a></code>
@@ -197,6 +199,7 @@ Methods:
 - <code title="post /v1/intents/{intent_id}/reject">client.intents.<a href="./src/resources/intents.ts">reject</a>(intentID) -> IntentResponse</code>
 - <code title="post /v1/intents/wallets/{wallet_id}/rpc">client.intents.<a href="./src/resources/intents.ts">rpc</a>(walletID, { ...params }) -> RpcIntentResponse</code>
 - <code title="post /v1/intents/wallets/{wallet_id}/transfer">client.intents.<a href="./src/resources/intents.ts">transfer</a>(walletID, { ...params }) -> TransferIntentResponse</code>
+- <code title="patch /v1/intents/condition_sets/{condition_set_id}/condition_set_items/{condition_set_item_id}">client.intents.<a href="./src/resources/intents.ts">updateConditionSetItem</a>(conditionSetItemID, { ...params }) -> ConditionSetItemUpdateIntentResponse</code>
 - <code title="put /v1/intents/condition_sets/{condition_set_id}/condition_set_items">client.intents.<a href="./src/resources/intents.ts">updateConditionSetItems</a>(conditionSetID, [ ...condition_set_items_request_body ]) -> ConditionSetItemMutateIntentResponse</code>
 - <code title="patch /v1/intents/key_quorums/{key_quorum_id}">client.intents.<a href="./src/resources/intents.ts">updateKeyQuorum</a>(keyQuorumID, { ...params }) -> KeyQuorumUpdateIntentResponse</code>
 - <code title="patch /v1/intents/policies/{policy_id}">client.intents.<a href="./src/resources/intents.ts">updatePolicy</a>(policyID, { ...params }) -> PolicyUpdateIntentResponse</code>
@@ -1644,6 +1647,7 @@ Types:
 - <code><a href="./src/resources/fiat.ts">KYBSubmitData</a></code>
 - <code><a href="./src/resources/fiat.ts">KYBSubmitRequestBody</a></code>
 - <code><a href="./src/resources/fiat.ts">KYBTosRequestBody</a></code>
+- <code><a href="./src/resources/fiat.ts">KYCLinkCollect</a></code>
 - <code><a href="./src/resources/fiat.ts">KYCLinksRequestBody</a></code>
 - <code><a href="./src/resources/fiat.ts">KYCStatusListResponse</a></code>
 - <code><a href="./src/resources/fiat.ts">KYCStatusResponse</a></code>

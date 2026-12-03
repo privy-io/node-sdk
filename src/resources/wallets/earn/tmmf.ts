@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../../core/resource';
+import * as FiatAPI from '../../fiat';
 import * as ActionsAPI from '../actions';
 import * as WalletsAPI from '../wallets';
 import { APIPromise } from '../../../core/api-promise';
@@ -170,6 +171,11 @@ export interface TmmfDepositParams {
   order_type: ActionsAPI.TmmfOrderType;
 
   /**
+   * Body param: Provider environment (production or sandbox).
+   */
+  environment?: FiatAPI.KyxEnvironment;
+
+  /**
    * Body param: Unique caller-generated nonce used to prevent replaying a signed
    * wallet action request. Must be at least 24 characters (e.g. a cuid2 or UUID).
    */
@@ -229,6 +235,11 @@ export interface TmmfWithdrawParams {
   withdraw_asset: ActionsAPI.TmmfCurrency;
 
   /**
+   * Body param: Provider environment (production or sandbox).
+   */
+  environment?: FiatAPI.KyxEnvironment;
+
+  /**
    * Body param: Unique caller-generated nonce used to prevent replaying a signed
    * wallet action request. Must be at least 24 characters (e.g. a cuid2 or UUID).
    */
@@ -271,6 +282,11 @@ export interface TmmfListPositionsParams {
   cursor?: string;
 
   /**
+   * Provider environment. Defaults to sandbox.
+   */
+  environment?: FiatAPI.KyxEnvironment;
+
+  /**
    * Fund ticker, e.g. "WTGXX". Case-insensitive.
    */
   fund?: ActionsAPI.TmmfFund;
@@ -293,6 +309,11 @@ export interface TmmfRegisterParams {
    * The fund provider.
    */
   provider: ActionsAPI.TmmfProvider;
+
+  /**
+   * Provider environment (production or sandbox).
+   */
+  environment?: FiatAPI.KyxEnvironment;
 }
 
 export declare namespace Tmmf {

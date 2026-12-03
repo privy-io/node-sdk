@@ -38,6 +38,7 @@ describe('resource kyc', () => {
     const response = await client.users.kyc.initiateLinks('user_id', {
       provider: 'bridge',
       client_agreement_id: 'x',
+      collect: 'all',
       email: 'dev@stainless.com',
       endorsements: ['sepa'],
       environment: 'production',

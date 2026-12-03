@@ -383,6 +383,39 @@ export class Intents extends APIResource {
   }
 
   /**
+   * Create an intent to update the value or name of a condition set item in place.
+   * The intent must be authorized by the condition set owner before it can be
+   * executed.
+   *
+   * @example
+   * ```ts
+   * const conditionSetItemUpdateIntentResponse =
+   *   await client.intents.updateConditionSetItem(
+   *     'xxxxxxxxxxxxxxxxxxxxxxxx',
+   *     { condition_set_id: 'xxxxxxxxxxxxxxxxxxxxxxxx' },
+   *   );
+   * ```
+   */
+  updateConditionSetItem(
+    conditionSetItemID: string,
+    params: IntentUpdateConditionSetItemParams,
+    options?: RequestOptions,
+  ): APIPromise<ConditionSetItemUpdateIntentResponse> {
+    const { condition_set_id, 'privy-request-expiry': privyRequestExpiry, ...body } = params;
+    return this._client.patch(
+      path`/v1/intents/condition_sets/${condition_set_id}/condition_set_items/${conditionSetItemID}`,
+      {
+        body,
+        ...options,
+        headers: buildHeaders([
+          { ...(privyRequestExpiry != null ? { 'privy-request-expiry': privyRequestExpiry } : undefined) },
+          options?.headers,
+        ]),
+      },
+    );
+  }
+
+  /**
    * Create an intent to replace all items in a condition set. The intent must be
    * authorized by the condition set owner before it can be executed.
    *
@@ -751,12 +784,27 @@ export interface ConditionSetItemIntentDeleteRequestDetails {
 }
 
 /**
+ * Request details for updating a single condition set item in place via intent.
+ */
+export interface ConditionSetItemIntentPatchRequestDetails {
+  /**
+   * Fields to update on a condition set item; at least one is required.
+   */
+  body: PoliciesAPI.UpdateConditionSetItemRequestBody;
+
+  method: 'PATCH';
+
+  url: string;
+}
+
+/**
  * The original condition set item request. Method is POST (add items), PUT
- * (replace items), or DELETE (delete an item)
+ * (replace items), PATCH (update an item), or DELETE (delete an item)
  */
 export type ConditionSetItemIntentRequestDetails =
   | ConditionSetItemIntentCreateRequestDetails
   | ConditionSetItemIntentUpdateRequestDetails
+  | ConditionSetItemIntentPatchRequestDetails
   | ConditionSetItemIntentDeleteRequestDetails;
 
 /**
@@ -767,7 +815,7 @@ export interface ConditionSetItemIntentResponse extends BaseIntentResponse {
 
   /**
    * The original condition set item request. Method is POST (add items), PUT
-   * (replace items), or DELETE (delete an item)
+   * (replace items), PATCH (update an item), or DELETE (delete an item)
    */
   request_details: ConditionSetItemIntentRequestDetails;
 
@@ -810,9 +858,37 @@ export interface ConditionSetItemMutateIntentResponse extends BaseIntentResponse
 
   /**
    * The original condition set item request. Method is POST (add items), PUT
-   * (replace items), or DELETE (delete an item)
+   * (replace items), PATCH (update an item), or DELETE (delete an item)
    */
   request_details: ConditionSetItemIntentRequestDetails;
+
+  /**
+   * Result of condition set item execution (only present if status is 'executed' or
+   * 'failed')
+   */
+  action_result?: BaseActionResult;
+
+  /**
+   * A condition set for grouping related condition values.
+   */
+  condition_set?: PoliciesAPI.ConditionSet;
+
+  /**
+   * A single item in a condition set.
+   */
+  current_resource_data?: PoliciesAPI.ConditionSetItem;
+}
+
+/**
+ * Response for an intent that updates a single condition set item in place
+ */
+export interface ConditionSetItemUpdateIntentResponse extends BaseIntentResponse {
+  intent_type: 'CONDITION_SET_ITEM';
+
+  /**
+   * Request details for updating a single condition set item in place via intent.
+   */
+  request_details: ConditionSetItemIntentPatchRequestDetails;
 
   /**
    * Result of condition set item execution (only present if status is 'executed' or
@@ -2681,6 +2757,31 @@ export interface IntentTransferParams {
   'privy-request-expiry'?: string;
 }
 
+export interface IntentUpdateConditionSetItemParams {
+  /**
+   * Path param
+   */
+  condition_set_id: string;
+
+  /**
+   * Body param: New label for the item, unique within the condition set ignoring
+   * case, or `null` to remove it.
+   */
+  name?: string | null;
+
+  /**
+   * Body param: New value for the item, which must not already exist in the
+   * condition set.
+   */
+  value?: string;
+
+  /**
+   * Header param: Request expiry. Value is a Unix timestamp in milliseconds
+   * representing the deadline by which the request must be processed.
+   */
+  'privy-request-expiry'?: string;
+}
+
 export interface IntentUpdateConditionSetItemsParams {
   /**
    * Body param: Array of values to add to the condition set. Maximum 100 items per
@@ -2807,9 +2908,8 @@ export interface IntentUpdateWalletParams {
   display_name?: string | null;
 
   /**
-   * Body param: A customer-provided identifier for mapping to external systems.
-   * URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-   * changed once set.
+   * Body param: A customer-provided identifier for mapping the wallet to an external
+   * system. Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -2849,10 +2949,12 @@ export declare namespace Intents {
     type ConditionSetItemIntentCreateRequestDetails as ConditionSetItemIntentCreateRequestDetails,
     type ConditionSetItemIntentDeleteRequestBody as ConditionSetItemIntentDeleteRequestBody,
     type ConditionSetItemIntentDeleteRequestDetails as ConditionSetItemIntentDeleteRequestDetails,
+    type ConditionSetItemIntentPatchRequestDetails as ConditionSetItemIntentPatchRequestDetails,
     type ConditionSetItemIntentRequestDetails as ConditionSetItemIntentRequestDetails,
     type ConditionSetItemIntentResponse as ConditionSetItemIntentResponse,
     type ConditionSetItemIntentUpdateRequestDetails as ConditionSetItemIntentUpdateRequestDetails,
     type ConditionSetItemMutateIntentResponse as ConditionSetItemMutateIntentResponse,
+    type ConditionSetItemUpdateIntentResponse as ConditionSetItemUpdateIntentResponse,
     type IntentAuthorization as IntentAuthorization,
     type IntentAuthorizationKeyMember as IntentAuthorizationKeyMember,
     type IntentAuthorizationKeyQuorum as IntentAuthorizationKeyQuorum,
@@ -2906,6 +3008,7 @@ export declare namespace Intents {
     type IntentRawSignParams as IntentRawSignParams,
     type IntentRpcParams as IntentRpcParams,
     type IntentTransferParams as IntentTransferParams,
+    type IntentUpdateConditionSetItemParams as IntentUpdateConditionSetItemParams,
     type IntentUpdateConditionSetItemsParams as IntentUpdateConditionSetItemsParams,
     type IntentUpdateKeyQuorumParams as IntentUpdateKeyQuorumParams,
     type IntentUpdatePolicyParams as IntentUpdatePolicyParams,

@@ -28,6 +28,7 @@ describe('resource tmmf', () => {
       client.users.earn.tmmf.get(
         'x',
         {
+          environment: 'production',
           provider: 'wisdomtree',
           wallet_id: 'x',
           wallets_cursor: 'x',

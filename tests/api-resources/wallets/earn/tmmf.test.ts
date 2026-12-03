@@ -35,6 +35,7 @@ describe('resource tmmf', () => {
       deposit_asset: 'USDC',
       fund: 'WTGXX',
       order_type: 'secondary',
+      environment: 'production',
       nonce: 'xxxxxxxxxxxxxxxxxxxxxxxx',
       reference_id: 'x',
       'privy-authorization-signature': 'privy-authorization-signature',
@@ -69,6 +70,7 @@ describe('resource tmmf', () => {
       order_type: 'primary',
       shares: '1000.000000',
       withdraw_asset: 'USDC',
+      environment: 'production',
       nonce: 'xxxxxxxxxxxxxxxxxxxxxxxx',
       reference_id: 'x',
       'privy-authorization-signature': 'privy-authorization-signature',
@@ -98,6 +100,7 @@ describe('resource tmmf', () => {
         {
           chain: 'ethereum_sepolia',
           cursor: 'x',
+          environment: 'production',
           fund: 'WTGXX',
           limit: 1,
           provider: 'wisdomtree',
@@ -127,6 +130,7 @@ describe('resource tmmf', () => {
     const response = await client.wallets._earn.tmmf.register('wallet_id', {
       chain: 'ethereum_sepolia',
       provider: 'wisdomtree',
+      environment: 'production',
     });
   });
 });

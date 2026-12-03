@@ -1242,6 +1242,11 @@ export interface TmmfWalletUpdatedWebhookPayload {
   created_at: number;
 
   /**
+   * Provider environment (production or sandbox).
+   */
+  environment: FiatAPI.KyxEnvironment;
+
+  /**
    * The ID of this event, stable across repeat deliveries so clients can deduplicate
    * on it.
    */

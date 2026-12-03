@@ -1410,6 +1410,12 @@ export interface KYBTosRequestBody {
 }
 
 /**
+ * What a hosted KYC link collects. `incomplete_only` limits it to what the
+ * provider still needs.
+ */
+export type KYCLinkCollect = 'all' | 'incomplete_only';
+
+/**
  * Request body for initiating a hosted KYC flow.
  */
 export interface KYCLinksRequestBody {
@@ -1422,6 +1428,12 @@ export interface KYCLinksRequestBody {
    * Client-side agreement ID for ToS acceptance.
    */
   client_agreement_id?: string;
+
+  /**
+   * What a hosted KYC link collects. `incomplete_only` limits it to what the
+   * provider still needs.
+   */
+  collect?: KYCLinkCollect;
 
   /**
    * Email address for the KYC session.
@@ -2349,6 +2361,7 @@ export declare namespace Fiat {
     type KYBSubmitData as KYBSubmitData,
     type KYBSubmitRequestBody as KYBSubmitRequestBody,
     type KYBTosRequestBody as KYBTosRequestBody,
+    type KYCLinkCollect as KYCLinkCollect,
     type KYCLinksRequestBody as KYCLinksRequestBody,
     type KYCStatusListResponse as KYCStatusListResponse,
     type KYCStatusResponse as KYCStatusResponse,

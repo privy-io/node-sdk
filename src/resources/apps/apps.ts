@@ -636,6 +636,11 @@ export interface TestAccount {
  */
 export interface TestAccountsResponse {
   data: Array<TestAccount>;
+
+  /**
+   * Maximum number of test accounts the app can create.
+   */
+  max_test_accounts: number;
 }
 
 /**

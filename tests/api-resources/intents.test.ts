@@ -394,6 +394,30 @@ describe('resource intents', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('updateConditionSetItem: only required params', async () => {
+    const responsePromise = client.intents.updateConditionSetItem('xxxxxxxxxxxxxxxxxxxxxxxx', {
+      condition_set_id: 'xxxxxxxxxxxxxxxxxxxxxxxx',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('updateConditionSetItem: required and optional params', async () => {
+    const response = await client.intents.updateConditionSetItem('xxxxxxxxxxxxxxxxxxxxxxxx', {
+      condition_set_id: 'xxxxxxxxxxxxxxxxxxxxxxxx',
+      name: 'x',
+      value: 'x',
+      'privy-request-expiry': 'privy-request-expiry',
+    });
+  });
+
+  // Mock server tests are disabled
   test.skip('updateConditionSetItems: only required params', async () => {
     const responsePromise = client.intents.updateConditionSetItems('xxxxxxxxxxxxxxxxxxxxxxxx', {
       condition_set_items_request_body: [{ value: 'x' }],

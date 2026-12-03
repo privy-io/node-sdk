@@ -266,9 +266,8 @@ export interface WalletCreationInput {
   create_smart_wallet?: boolean;
 
   /**
-   * A customer-provided identifier for mapping to external systems. Write-once, set
-   * only at creation. Must be alphanumeric, hyphens, or underscores, max 64
-   * characters.
+   * A customer-provided identifier for mapping the wallet to an external system.
+   * Write-once: cannot be changed once set.
    */
   external_id?: string;
 

@@ -1536,6 +1536,11 @@ export interface TmmfDepositRequestBody {
   order_type: TmmfOrderType;
 
   /**
+   * Provider environment (production or sandbox).
+   */
+  environment?: FiatAPI.KyxEnvironment;
+
+  /**
    * Unique caller-generated nonce used to prevent replaying a signed wallet action
    * request. Must be at least 24 characters (e.g. a cuid2 or UUID).
    */
@@ -1695,6 +1700,11 @@ export interface TmmfPosition {
   chain: TmmfChain;
 
   /**
+   * Provider environment (production or sandbox).
+   */
+  environment: FiatAPI.KyxEnvironment;
+
+  /**
    * Fund ticker, e.g. "WTGXX". Case-insensitive.
    */
   fund: TmmfFund;
@@ -1795,6 +1805,11 @@ export interface TmmfRegisterRequestBody {
    * The fund provider.
    */
   provider: TmmfProvider;
+
+  /**
+   * Provider environment (production or sandbox).
+   */
+  environment?: FiatAPI.KyxEnvironment;
 }
 
 /**
@@ -1827,6 +1842,11 @@ export interface TmmfTradeTerms {
  * A user's registration with one tMMF provider.
  */
 export interface TmmfUserRegistration {
+  /**
+   * Provider environment (production or sandbox).
+   */
+  environment: FiatAPI.KyxEnvironment;
+
   /**
    * The fund provider.
    */
@@ -1879,6 +1899,11 @@ export interface TmmfUserWalletResponse {
   chain: TmmfChain;
 
   /**
+   * Provider environment (production or sandbox).
+   */
+  environment: FiatAPI.KyxEnvironment;
+
+  /**
    * The fund provider.
    */
   provider: TmmfProvider;
@@ -1913,6 +1938,11 @@ export interface TmmfWalletResponse {
    * Unix timestamp in milliseconds when the wallet registration was created.
    */
   created_at: number;
+
+  /**
+   * Provider environment (production or sandbox).
+   */
+  environment: FiatAPI.KyxEnvironment;
 
   /**
    * The fund provider.
@@ -2046,6 +2076,11 @@ export interface TmmfWithdrawRequestBody {
    * Currency symbol, e.g. "USDC". Case-insensitive.
    */
   withdraw_asset: TmmfCurrency;
+
+  /**
+   * Provider environment (production or sandbox).
+   */
+  environment?: FiatAPI.KyxEnvironment;
 
   /**
    * Unique caller-generated nonce used to prevent replaying a signed wallet action

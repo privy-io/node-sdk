@@ -100,6 +100,12 @@ export interface KYCInitiateLinksParams {
   client_agreement_id?: string;
 
   /**
+   * What a hosted KYC link collects. `incomplete_only` limits it to what the
+   * provider still needs.
+   */
+  collect?: FiatAPI.KYCLinkCollect;
+
+  /**
    * Email address for the KYC session.
    */
   email?: string;

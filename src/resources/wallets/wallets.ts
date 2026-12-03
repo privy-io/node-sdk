@@ -4080,7 +4080,7 @@ export interface TransferCustodyOptions {
    * and whether Strong Customer Authentication was applied or which SCA exemption
    * was used.
    */
-  initiation: TransferInitiation;
+  initiation?: TransferInitiation;
 }
 
 /**
@@ -5022,9 +5022,8 @@ export interface Wallet {
   entity?: WalletEntity | null;
 
   /**
-   * A customer-provided identifier for mapping to external systems. URL-safe
-   * characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-   * once set.
+   * A customer-provided identifier for mapping the wallet to an external system.
+   * Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -5381,9 +5380,8 @@ export interface WalletBatchItemInput {
   entity?: WalletEntityAssignmentRequestBody;
 
   /**
-   * A customer-provided identifier for mapping to external systems. URL-safe
-   * characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-   * after creation.
+   * A customer-provided identifier for mapping the wallet to an external system.
+   * Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -5718,9 +5716,8 @@ export interface WalletUpdateRequestBody {
   display_name?: string | null;
 
   /**
-   * A customer-provided identifier for mapping to external systems. URL-safe
-   * characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-   * once set.
+   * A customer-provided identifier for mapping the wallet to an external system.
+   * Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -5852,9 +5849,8 @@ export interface WalletCreateParams {
   entity?: WalletEntityAssignmentRequestBody;
 
   /**
-   * Body param: A customer-provided identifier for mapping to external systems.
-   * URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-   * changed after creation.
+   * Body param: A customer-provided identifier for mapping the wallet to an external
+   * system. Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -7336,9 +7332,8 @@ export interface WalletSubmitImportParams {
   entity?: WalletEntityAssignmentRequestBody;
 
   /**
-   * A customer-provided identifier for mapping to external systems. URL-safe
-   * characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-   * after creation.
+   * A customer-provided identifier for mapping the wallet to an external system.
+   * Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -7445,9 +7440,8 @@ export interface WalletUpdateParams {
   display_name?: string | null;
 
   /**
-   * Body param: A customer-provided identifier for mapping to external systems.
-   * URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-   * changed once set.
+   * Body param: A customer-provided identifier for mapping the wallet to an external
+   * system. Write-once: cannot be changed once set.
    */
   external_id?: string;
 
@@ -7563,9 +7557,8 @@ export namespace WalletCreateWalletsWithRecoveryParams {
     display_name?: string;
 
     /**
-     * A customer-provided identifier for mapping to external systems. URL-safe
-     * characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-     * after creation.
+     * A customer-provided identifier for mapping the wallet to an external system.
+     * Write-once: cannot be changed once set.
      */
     external_id?: string;
 

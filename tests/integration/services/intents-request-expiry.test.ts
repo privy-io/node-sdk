@@ -206,6 +206,17 @@ describe('PrivyIntentsService request expiry', () => {
       expectCustomExpiry(intent, expiry);
     });
 
+    it('should use a per-call request_expiry when updating a condition set item', async () => {
+      const expiry = Date.now() + 60 * 60 * 1000;
+      const intent = await privyClient.intents().updateConditionSetItem(conditionSetItemId, {
+        condition_set_id: conditionSetId,
+        name: 'updated-name',
+        request_expiry: expiry,
+      });
+
+      expectCustomExpiry(intent, expiry);
+    });
+
     it('should default to the 72 hour intent expiry when deleting a condition set', async () => {
       const before = Date.now();
       const intent = await privyClient.intents().deleteConditionSet(conditionSetId);

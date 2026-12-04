@@ -77,6 +77,36 @@ describe('intents request expiry', () => {
     expect(expiry).toBe(perCallTimestamp);
   });
 
+  it('applies the intent default and per-call request_expiry to updateConditionSetItem', async () => {
+    const { client, captured } = makeClient({});
+    const before = Date.now();
+
+    await client.intents().updateConditionSetItem('condition-set-item-id', {
+      condition_set_id: 'condition-set-id',
+      name: 'updated-name',
+    });
+
+    const after = Date.now();
+    const expiry = expiryHeaderMs(captured.request);
+    expect(expiry).toBeGreaterThanOrEqual(before + SEVENTY_TWO_HOURS_MS);
+    expect(expiry).toBeLessThanOrEqual(after + SEVENTY_TWO_HOURS_MS);
+    expect(captured.request?.method).toBe('PATCH');
+    expect(new URL(captured.request!.url).pathname).toBe(
+      '/v1/intents/condition_sets/condition-set-id/condition_set_items/condition-set-item-id',
+    );
+    expect(await captured.request?.json()).toEqual({ name: 'updated-name' });
+
+    const perCallTimestamp = Date.now() + 5 * 60 * 1000;
+    await client.intents().updateConditionSetItem('condition-set-item-id', {
+      condition_set_id: 'condition-set-id',
+      value: '0xB00F0759DbeeF5E543Cc3E3B07A6442F5f3928a2',
+      request_expiry: perCallTimestamp,
+    });
+
+    expect(expiryHeaderMs(captured.request)).toBe(perCallTimestamp);
+    expect(await captured.request?.json()).toEqual({ value: '0xB00F0759DbeeF5E543Cc3E3B07A6442F5f3928a2' });
+  });
+
   it('omits the header when requestExpiry.disabled is true', async () => {
     const { client, captured } = makeClient({ requestExpiry: { disabled: true } });
 

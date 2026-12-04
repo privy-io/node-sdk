@@ -10,6 +10,7 @@ import {
   ConditionSetDeleteIntentResponse,
   ConditionSetItemDeleteIntentResponse,
   ConditionSetItemMutateIntentResponse,
+  ConditionSetItemUpdateIntentResponse,
   Intents,
   IntentCreateConditionSetItemsParams,
   IntentCreatePolicyRuleParams,
@@ -22,6 +23,7 @@ import {
   IntentResponse,
   IntentRpcParams,
   IntentTransferParams,
+  IntentUpdateConditionSetItemParams,
   IntentUpdateConditionSetItemsParams,
   IntentUpdateKeyQuorumParams,
   IntentUpdatePolicyParams,
@@ -226,6 +228,13 @@ export class PrivyIntentsService extends Intents {
   ): APIPromise<ConditionSetItemDeleteIntentResponse> {
     return super.deleteConditionSetItem(conditionSetItemId, this.withRequestExpiry(params, requestExpiry));
   }
+
+  public override updateConditionSetItem(
+    conditionSetItemId: string,
+    { request_expiry: requestExpiry, ...params }: PrivyIntentsService.UpdateConditionSetItemInput,
+  ): APIPromise<ConditionSetItemUpdateIntentResponse> {
+    return super.updateConditionSetItem(conditionSetItemId, this.withRequestExpiry(params, requestExpiry));
+  }
 }
 
 export namespace PrivyIntentsService {
@@ -257,6 +266,8 @@ export namespace PrivyIntentsService {
   export type DeleteConditionSetInput = Prettify<WithExpiry<IntentDeleteConditionSetParams>>;
   /** The input type for the {@link PrivyIntentsService.deleteConditionSetItem} method. */
   export type DeleteConditionSetItemInput = Prettify<WithExpiry<IntentDeleteConditionSetItemParams>>;
+  /** The input type for the {@link PrivyIntentsService.updateConditionSetItem} method. */
+  export type UpdateConditionSetItemInput = Prettify<WithExpiry<IntentUpdateConditionSetItemParams>>;
   /** The input type for the {@link PrivyIntentsService.deletePolicy} method. */
   export type DeletePolicyInput = Prettify<WithExpiry<IntentDeletePolicyParams>>;
   /** The input type for the {@link PrivyIntentsService.deleteKeyQuorum} method. */

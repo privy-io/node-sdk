@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.43.0](https://github.com/privy-io/node-sdk-private/compare/v0.42.0...v0.43.0) (2026-12-04)
+
+
+### Features
+
+* **api:** api update ([6d708fb](https://github.com/privy-io/node-sdk-private/commit/6d708fb138121431f770a15fb0221eff90ecb855))
+* **api:** api update ([f62b485](https://github.com/privy-io/node-sdk-private/commit/f62b48520ddb022562868cb71a4fa45972be0290))
+* **api:** api update ([d83246a](https://github.com/privy-io/node-sdk-private/commit/d83246ad14c7bc5bce914c93d196e0874fe6e13d))
+* **api:** api update ([9184c01](https://github.com/privy-io/node-sdk-private/commit/9184c01837bf3e1d8cf22e7925880a3f9d963e39))
+* **api:** api update ([56b7086](https://github.com/privy-io/node-sdk-private/commit/56b70867a2d57385bc2c844347015a57c3acd70e))
+* **api:** api update ([56872da](https://github.com/privy-io/node-sdk-private/commit/56872da4e4fe7845a017c9eea0b4137807877a8d))
+
+
+### Bug Fixes
+
+* **intents:** wrap updateConditionSetItem with request expiry ([#125](https://github.com/privy-io/node-sdk-private/issues/125)) ([3903d12](https://github.com/privy-io/node-sdk-private/commit/3903d12f202f1c5e74608bc894a41947eaf53a4f))
+* **tests:** use _earn in TMMF fundDetails tests ([#126](https://github.com/privy-io/node-sdk-private/issues/126)) ([67cbf79](https://github.com/privy-io/node-sdk-private/commit/67cbf796b044c5c99858a774204ce599b413cb89))
+
+
+### Chores
+
+* **ci:** remove stainless-sdks repo logic ([#124](https://github.com/privy-io/node-sdk-private/issues/124)) ([b381ab9](https://github.com/privy-io/node-sdk-private/commit/b381ab985e9ae9d23ebb52f49fd80eebdd0660f6))
+
 ## [0.42.0](https://github.com/privy-io/node-sdk-private/compare/v0.41.0...v0.42.0) (2026-11-20)
 
 

@@ -5,6 +5,7 @@ import * as TmmfAPI from './tmmf';
 import {
   Tmmf,
   TmmfDepositParams,
+  TmmfFundDetailsParams,
   TmmfListPositionsParams,
   TmmfRegisterParams,
   TmmfWithdrawParams,
@@ -37,6 +38,7 @@ export declare namespace Earn {
     Tmmf as Tmmf,
     type TmmfDepositParams as TmmfDepositParams,
     type TmmfWithdrawParams as TmmfWithdrawParams,
+    type TmmfFundDetailsParams as TmmfFundDetailsParams,
     type TmmfListPositionsParams as TmmfListPositionsParams,
     type TmmfRegisterParams as TmmfRegisterParams,
   };

@@ -102,6 +102,24 @@ export class Tmmf extends APIResource {
   }
 
   /**
+   * Returns a fund's latest NAV, 7-day yields, expense ratios, and minimum order.
+   * With `chain`, it also returns the provider's trade terms and the fund's assets.
+   *
+   * @example
+   * ```ts
+   * const tmmfFundResponse =
+   *   await client.wallets.earn.tmmf.fundDetails('WTGXX');
+   * ```
+   */
+  fundDetails(
+    fund: ActionsAPI.TmmfFund,
+    query: TmmfFundDetailsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<ActionsAPI.TmmfFundResponse> {
+    return this._client.get(path`/v1/earn/tmmf/funds/${fund}`, { query, ...options });
+  }
+
+  /**
    * Returns a page of the wallet's tMMF positions for all providers: shares, their
    * USD value at the latest NAV, pending dividends, and pending orders.
    *
@@ -270,6 +288,18 @@ export interface TmmfWithdrawParams {
   'privy-request-expiry'?: string;
 }
 
+export interface TmmfFundDetailsParams {
+  /**
+   * Chain to return the trade terms for. Without it, trade_terms is null.
+   */
+  chain?: ActionsAPI.TmmfChain;
+
+  /**
+   * Provider environment. Defaults to sandbox.
+   */
+  environment?: FiatAPI.KyxEnvironment;
+}
+
 export interface TmmfListPositionsParams {
   /**
    * Chain the fund is held on, e.g. "ethereum_sepolia".
@@ -320,6 +350,7 @@ export declare namespace Tmmf {
   export {
     type TmmfDepositParams as TmmfDepositParams,
     type TmmfWithdrawParams as TmmfWithdrawParams,
+    type TmmfFundDetailsParams as TmmfFundDetailsParams,
     type TmmfListPositionsParams as TmmfListPositionsParams,
     type TmmfRegisterParams as TmmfRegisterParams,
   };

@@ -1146,6 +1146,7 @@ Methods:
 
 - <code title="post /v1/wallets/{wallet_id}/earn/tmmf/deposit">client.wallets.earn.tmmf.<a href="./src/resources/wallets/earn/tmmf.ts">\_deposit</a>(walletID, { ...params }) -> TmmfDepositActionResponse</code>
 - <code title="post /v1/wallets/{wallet_id}/earn/tmmf/withdraw">client.wallets.earn.tmmf.<a href="./src/resources/wallets/earn/tmmf.ts">\_withdraw</a>(walletID, { ...params }) -> TmmfWithdrawActionResponse</code>
+- <code title="get /v1/earn/tmmf/funds/{fund}">client.wallets.earn.tmmf.<a href="./src/resources/wallets/earn/tmmf.ts">fundDetails</a>(fund, { ...params }) -> TmmfFundResponse</code>
 - <code title="get /v1/wallets/{wallet_id}/earn/tmmf/positions">client.wallets.earn.tmmf.<a href="./src/resources/wallets/earn/tmmf.ts">listPositions</a>(walletID, { ...params }) -> TmmfPositionResponse</code>
 - <code title="post /v1/wallets/{wallet_id}/earn/tmmf/register">client.wallets.earn.tmmf.<a href="./src/resources/wallets/earn/tmmf.ts">register</a>(walletID, { ...params }) -> TmmfWalletResponse</code>
 

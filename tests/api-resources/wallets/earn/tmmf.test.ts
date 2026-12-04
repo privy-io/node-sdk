@@ -80,6 +80,30 @@ describe('resource tmmf', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('fundDetails', async () => {
+    const responsePromise = client.wallets.earn.tmmf.fundDetails('WTGXX');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('fundDetails: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.wallets.earn.tmmf.fundDetails(
+        'WTGXX',
+        { chain: 'ethereum_sepolia', environment: 'production' },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(PrivyAPI.NotFoundError);
+  });
+
+  // Mock server tests are disabled
   test.skip('listPositions', async () => {
     const responsePromise = client.wallets._earn.tmmf.listPositions('wallet_id');
     const rawResponse = await responsePromise.asResponse();

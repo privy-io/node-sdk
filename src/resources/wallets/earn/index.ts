@@ -11,6 +11,7 @@ export {
   Tmmf,
   type TmmfDepositParams,
   type TmmfWithdrawParams,
+  type TmmfFundDetailsParams,
   type TmmfListPositionsParams,
   type TmmfRegisterParams,
 } from './tmmf';
